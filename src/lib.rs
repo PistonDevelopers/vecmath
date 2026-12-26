@@ -1447,76 +1447,55 @@ pub fn mat3x2_det<T>(mat: Matrix3x2<T>) -> T
 }
 
 /// Computes the determinant of a matrix.
+#[inline]
 pub fn mat3_det<T>(mat: Matrix3<T>) -> T
     where T: Copy + Add<T, Output = T> + Mul<T, Output = T> + Sub<T, Output = T>
 {
-      mat[0][0] * mat[1][1] * mat[2][2]
-    + mat[0][1] * mat[1][2] * mat[2][0]
-    + mat[0][2] * mat[1][0] * mat[2][1]
-    - mat[0][0] * mat[1][2] * mat[2][1]
-    - mat[0][1] * mat[1][0] * mat[2][2]
-    - mat[0][2] * mat[1][1] * mat[2][0]
+      mat[0][0] * (mat[1][1] * mat[2][2] - mat[1][2] * mat[2][1])
+    + mat[0][1] * (mat[1][2] * mat[2][0] - mat[1][0] * mat[2][2])
+    + mat[0][2] * (mat[1][0] * mat[2][1] - mat[1][1] * mat[2][0])
 }
 
 /// Computes the determinant of a matrix.
+#[inline]
 pub fn mat3x4_det<T>(mat: Matrix3x4<T>) -> T
     where T: Copy + Add<T, Output = T> + Mul<T, Output = T> + Sub<T, Output = T>
 {
-      mat[0][0] * mat[1][1] * mat[2][2]
-    + mat[0][1] * mat[1][2] * mat[2][0]
-    + mat[0][2] * mat[1][0] * mat[2][1]
-    - mat[0][0] * mat[1][2] * mat[2][1]
-    - mat[0][1] * mat[1][0] * mat[2][2]
-    - mat[0][2] * mat[1][1] * mat[2][0]
+      mat[0][0] * (mat[1][1] * mat[2][2] - mat[1][2] * mat[2][1])
+    + mat[0][1] * (mat[1][2] * mat[2][0] - mat[1][0] * mat[2][2])
+    + mat[0][2] * (mat[1][0] * mat[2][1] - mat[1][1] * mat[2][0])
 }
 
 /// Computes the determinant of a matrix.
+#[inline]
 pub fn mat4x3_det<T>(mat: Matrix4x3<T>) -> T
     where T: Copy + Add<T, Output = T> + Mul<T, Output = T> + Sub<T, Output = T>
 {
-      mat[0][0] * mat[1][1] * mat[2][2]
-    + mat[0][1] * mat[1][2] * mat[2][0]
-    + mat[0][2] * mat[1][0] * mat[2][1]
-    - mat[0][0] * mat[1][2] * mat[2][1]
-    - mat[0][1] * mat[1][0] * mat[2][2]
-    - mat[0][2] * mat[1][1] * mat[2][0]
+      mat[0][0] * (mat[1][1] * mat[2][2] - mat[1][2] * mat[2][1])
+    + mat[0][1] * (mat[1][2] * mat[2][0] - mat[1][0] * mat[2][2])
+    + mat[0][2] * (mat[1][0] * mat[2][1] - mat[1][1] * mat[2][0])
 }
 
 /// Computes the determinant of a 4x4 matrix.
+#[inline]
 pub fn mat4_det<T>(mat: Matrix4<T>) -> T
     where T: Copy + Add<T, Output = T> + Mul<T, Output = T> + Sub<T, Output = T>
 {
-      mat[0][0] * mat[1][1] * mat[2][2] * mat[3][3]
-    + mat[0][0] * mat[1][2] * mat[2][3] * mat[3][1]
-    + mat[0][0] * mat[1][3] * mat[2][1] * mat[3][2]
+    let s0 = mat[0][0] * mat[1][1] - mat[0][1] * mat[1][0];
+    let s1 = mat[0][0] * mat[1][2] - mat[0][2] * mat[1][0];
+    let s2 = mat[0][0] * mat[1][3] - mat[0][3] * mat[1][0];
+    let s3 = mat[0][1] * mat[1][2] - mat[0][2] * mat[1][1];
+    let s4 = mat[0][1] * mat[1][3] - mat[0][3] * mat[1][1];
+    let s5 = mat[0][2] * mat[1][3] - mat[0][3] * mat[1][2];
 
-    + mat[0][1] * mat[1][0] * mat[2][3] * mat[3][2]
-    + mat[0][1] * mat[1][2] * mat[2][0] * mat[3][3]
-    + mat[0][1] * mat[1][3] * mat[2][2] * mat[3][0]
+    let c5 = mat[2][2] * mat[3][3] - mat[2][3] * mat[3][2];
+    let c4 = mat[2][1] * mat[3][3] - mat[2][3] * mat[3][1];
+    let c3 = mat[2][1] * mat[3][2] - mat[2][2] * mat[3][1];
+    let c2 = mat[2][0] * mat[3][3] - mat[2][3] * mat[3][0];
+    let c1 = mat[2][0] * mat[3][2] - mat[2][2] * mat[3][0];
+    let c0 = mat[2][0] * mat[3][1] - mat[2][1] * mat[3][0];
 
-    + mat[0][2] * mat[1][0] * mat[2][1] * mat[3][3]
-    + mat[0][2] * mat[1][1] * mat[2][3] * mat[3][0]
-    + mat[0][2] * mat[1][3] * mat[2][0] * mat[3][1]
-
-    + mat[0][3] * mat[1][0] * mat[2][2] * mat[3][1]
-    + mat[0][3] * mat[1][1] * mat[2][0] * mat[3][2]
-    + mat[0][3] * mat[1][2] * mat[2][1] * mat[3][0]
-
-    - mat[0][0] * mat[1][1] * mat[2][3] * mat[3][2]
-    - mat[0][0] * mat[1][2] * mat[2][1] * mat[3][3]
-    - mat[0][0] * mat[1][3] * mat[2][2] * mat[3][1]
-
-    - mat[0][1] * mat[1][0] * mat[2][2] * mat[3][3]
-    - mat[0][1] * mat[1][2] * mat[2][3] * mat[3][0]
-    - mat[0][1] * mat[1][3] * mat[2][0] * mat[3][2]
-
-    - mat[0][2] * mat[1][0] * mat[2][3] * mat[3][1]
-    - mat[0][2] * mat[1][1] * mat[2][0] * mat[3][3]
-    - mat[0][2] * mat[1][3] * mat[2][1] * mat[3][0]
-
-    - mat[0][3] * mat[1][0] * mat[2][1] * mat[3][2]
-    - mat[0][3] * mat[1][1] * mat[2][2] * mat[3][0]
-    - mat[0][3] * mat[1][2] * mat[2][0] * mat[3][1]
+    s0 * c5 - s1 * c4 + s2 * c3 + s3 * c2 - s4 * c1 + s5 * c0
 }
 
 /// Computes inverse determinant of a 2x3 matrix.
@@ -1636,353 +1615,188 @@ pub fn mat3x2_inv<T>(mat: Matrix3x2<T>) -> Matrix3x2<T>
 }
 
 /// Computes the inverse of a 3x3 matrix.
+#[inline]
 pub fn mat3_inv<T>(mat: Matrix3<T>) -> Matrix3<T>
     where T: Copy + traits::One + Mul<T, Output = T> + Sub<T, Output = T>
         + Div<T, Output = T> + Add<T, Output = T>
 {
-    let inv_det = mat3_inv_det(mat);
+    let c00 = mat[1][1] * mat[2][2] - mat[1][2] * mat[2][1];
+    let c10 = mat[1][2] * mat[2][0] - mat[1][0] * mat[2][2];
+    let c20 = mat[1][0] * mat[2][1] - mat[1][1] * mat[2][0];
+    let inv_det = T::one() / (mat[0][0] * c00 + mat[0][1] * c10 + mat[0][2] * c20);
 
     [
-        [   (
-                  mat[1][1] * mat[2][2]
-                - mat[1][2] * mat[2][1]
-            ) * inv_det,
-            (
-                  mat[0][2] * mat[2][1]
-                - mat[0][1] * mat[2][2]
-            ) * inv_det,
-            (
-                  mat[0][1] * mat[1][2]
-                - mat[0][2] * mat[1][1]
-            ) * inv_det
+        [
+            c00 * inv_det,
+            (mat[0][2] * mat[2][1] - mat[0][1] * mat[2][2]) * inv_det,
+            (mat[0][1] * mat[1][2] - mat[0][2] * mat[1][1]) * inv_det
         ],
         [
-            (
-                  mat[1][2] * mat[2][0]
-                - mat[1][0] * mat[2][2]
-            ) * inv_det,
-            (
-                  mat[0][0] * mat[2][2]
-                - mat[0][2] * mat[2][0]
-            ) * inv_det,
-            (
-                  mat[0][2] * mat[1][0]
-                - mat[0][0] * mat[1][2]
-            ) * inv_det
+            c10 * inv_det,
+            (mat[0][0] * mat[2][2] - mat[0][2] * mat[2][0]) * inv_det,
+            (mat[0][2] * mat[1][0] - mat[0][0] * mat[1][2]) * inv_det
         ],
         [
-            (
-                  mat[1][0] * mat[2][1]
-                - mat[1][1] * mat[2][0]
-            ) * inv_det,
-            (
-                  mat[0][1] * mat[2][0]
-                - mat[0][0] * mat[2][1]
-            ) * inv_det,
-            (
-                  mat[0][0] * mat[1][1]
-                - mat[0][1] * mat[1][0]
-            ) * inv_det
+            c20 * inv_det,
+            (mat[0][1] * mat[2][0] - mat[0][0] * mat[2][1]) * inv_det,
+            (mat[0][0] * mat[1][1] - mat[0][1] * mat[1][0]) * inv_det
         ]
     ]
 }
 
 /// Computes the inverse of a 3x4 matrix.
+#[inline]
 pub fn mat3x4_inv<T>(mat: Matrix3x4<T>) -> Matrix3x4<T>
     where T: Copy + traits::One + Add<T, Output = T> + Mul<T, Output = T>
         + Sub<T, Output = T> + Div<T, Output = T>
 {
-    let inv_det = mat3x4_inv_det(mat);
+    let p00 = mat[1][1] * mat[2][2];
+    let q00 = mat[1][2] * mat[2][1];
+    let c00 = p00 - q00;
+    let n00 = q00 - p00;
 
-    [
-        [   (
-              mat[1][1] * mat[2][2]
-            - mat[1][2] * mat[2][1]
-            ) * inv_det,
-            (
-              mat[0][2] * mat[2][1]
-            - mat[0][1] * mat[2][2]
-            ) * inv_det,
-            (
-              mat[0][1] * mat[1][2]
-            - mat[0][2] * mat[1][1]
-            ) * inv_det,
-            (
-              mat[0][1] * mat[1][3] * mat[2][2]
-            + mat[0][2] * mat[1][1] * mat[2][3]
-            + mat[0][3] * mat[1][2] * mat[2][1]
-            - mat[0][1] * mat[1][2] * mat[2][3]
-            - mat[0][2] * mat[1][3] * mat[2][1]
-            - mat[0][3] * mat[1][1] * mat[2][2]
-            ) * inv_det
-        ],
-        [
-            (
-              mat[1][2] * mat[2][0]
-            - mat[1][0] * mat[2][2]
-            ) * inv_det,
-            (
-              mat[0][0] * mat[2][2]
-            - mat[0][2] * mat[2][0]
-            ) * inv_det,
-            (
-              mat[0][2] * mat[1][0]
-            - mat[0][0] * mat[1][2]
-            ) * inv_det,
-            (
-              mat[0][0] * mat[1][2] * mat[2][3]
-            + mat[0][2] * mat[1][3] * mat[2][0]
-            + mat[0][3] * mat[1][0] * mat[2][2]
-            - mat[0][0] * mat[1][3] * mat[2][2]
-            - mat[0][2] * mat[1][0] * mat[2][3]
-            - mat[0][3] * mat[1][2] * mat[2][0]
-            ) * inv_det
-        ],
-        [
-            (
-              mat[1][0] * mat[2][1]
-            - mat[1][1] * mat[2][0]
-            ) * inv_det,
-            (
-              mat[0][1] * mat[2][0]
-            - mat[0][0] * mat[2][1]
-            ) * inv_det,
-            (
-              mat[0][0] * mat[1][1]
-            - mat[0][1] * mat[1][0]
-            ) * inv_det,
-            (
-              mat[0][0] * mat[1][3] * mat[2][1]
-            + mat[0][1] * mat[1][0] * mat[2][3]
-            + mat[0][3] * mat[1][1] * mat[2][0]
-            - mat[0][0] * mat[1][1] * mat[2][3]
-            - mat[0][1] * mat[1][3] * mat[2][0]
-            - mat[0][3] * mat[1][0] * mat[2][1]
-            ) * inv_det
-        ]
-    ]
+    let p10 = mat[1][2] * mat[2][0];
+    let q10 = mat[1][0] * mat[2][2];
+    let c10 = p10 - q10;
+    let n10 = q10 - p10;
+
+    let p20 = mat[1][0] * mat[2][1];
+    let q20 = mat[1][1] * mat[2][0];
+    let c20 = p20 - q20;
+    let n20 = q20 - p20;
+
+    let inv_det = T::one() / (mat[0][0] * c00 + mat[0][1] * c10 + mat[0][2] * c20);
+
+    let p01 = mat[0][2] * mat[2][1];
+    let q01 = mat[0][1] * mat[2][2];
+    let p02 = mat[0][1] * mat[1][2];
+    let q02 = mat[0][2] * mat[1][1];
+    let row0 = [
+        c00 * inv_det,
+        (p01 - q01) * inv_det,
+        (p02 - q02) * inv_det,
+        (n00 * mat[0][3] + (q01 - p01) * mat[1][3] + (q02 - p02) * mat[2][3]) * inv_det
+    ];
+
+    let p11 = mat[0][0] * mat[2][2];
+    let q11 = mat[0][2] * mat[2][0];
+    let p12 = mat[0][2] * mat[1][0];
+    let q12 = mat[0][0] * mat[1][2];
+    let row1 = [
+        c10 * inv_det,
+        (p11 - q11) * inv_det,
+        (p12 - q12) * inv_det,
+        (n10 * mat[0][3] + (q11 - p11) * mat[1][3] + (q12 - p12) * mat[2][3]) * inv_det
+    ];
+
+    let p21 = mat[0][1] * mat[2][0];
+    let q21 = mat[0][0] * mat[2][1];
+    let p22 = mat[0][0] * mat[1][1];
+    let q22 = mat[0][1] * mat[1][0];
+    let row2 = [
+        c20 * inv_det,
+        (p21 - q21) * inv_det,
+        (p22 - q22) * inv_det,
+        (n20 * mat[0][3] + (q21 - p21) * mat[1][3] + (q22 - p22) * mat[2][3]) * inv_det
+    ];
+
+    [row0, row1, row2]
 }
 
 /// Computes the inverse of a 4x3 matrix.
+#[inline]
 pub fn mat4x3_inv<T>(mat: Matrix4x3<T>) -> Matrix4x3<T>
     where T: Copy + traits::One + Add<T, Output = T> + Mul<T, Output = T>
         + Sub<T, Output = T> + Div<T, Output = T>
 {
-    let inv_det = mat4x3_inv_det(mat);
+    let p00 = mat[1][1] * mat[2][2];
+    let q00 = mat[1][2] * mat[2][1];
+    let c00 = p00 - q00;
+    let n00 = q00 - p00;
+
+    let p10 = mat[1][2] * mat[2][0];
+    let q10 = mat[1][0] * mat[2][2];
+    let c10 = p10 - q10;
+    let n10 = q10 - p10;
+
+    let p20 = mat[1][0] * mat[2][1];
+    let q20 = mat[1][1] * mat[2][0];
+    let c20 = p20 - q20;
+    let n20 = q20 - p20;
+
+    let inv_det = T::one() / (mat[0][0] * c00 + mat[0][1] * c10 + mat[0][2] * c20);
+    let t0 = (n00 * mat[3][0] + n10 * mat[3][1] + n20 * mat[3][2]) * inv_det;
+
+    let p01 = mat[0][2] * mat[2][1];
+    let q01 = mat[0][1] * mat[2][2];
+    let p11 = mat[0][0] * mat[2][2];
+    let q11 = mat[0][2] * mat[2][0];
+    let p21 = mat[0][1] * mat[2][0];
+    let q21 = mat[0][0] * mat[2][1];
+    let t1 = ((q01 - p01) * mat[3][0] + (q11 - p11) * mat[3][1] + (q21 - p21) * mat[3][2]) * inv_det;
+
+    let p02 = mat[0][1] * mat[1][2];
+    let q02 = mat[0][2] * mat[1][1];
+    let p12 = mat[0][2] * mat[1][0];
+    let q12 = mat[0][0] * mat[1][2];
+    let p22 = mat[0][0] * mat[1][1];
+    let q22 = mat[0][1] * mat[1][0];
+    let t2 = ((q02 - p02) * mat[3][0] + (q12 - p12) * mat[3][1] + (q22 - p22) * mat[3][2]) * inv_det;
 
     [
-        [   (
-                  mat[1][1] * mat[2][2]
-                - mat[1][2] * mat[2][1]
-            ) * inv_det,
-            (
-                  mat[0][2] * mat[2][1]
-                - mat[0][1] * mat[2][2]
-            ) * inv_det,
-            (
-                  mat[0][1] * mat[1][2]
-                - mat[0][2] * mat[1][1]
-            ) * inv_det
-        ],
-        [
-            (
-                  mat[1][2] * mat[2][0]
-                - mat[1][0] * mat[2][2]
-            ) * inv_det,
-            (
-                  mat[0][0] * mat[2][2]
-                - mat[0][2] * mat[2][0]
-            ) * inv_det,
-            (
-                  mat[0][2] * mat[1][0]
-                - mat[0][0] * mat[1][2]
-            ) * inv_det
-        ],
-        [
-            (
-                  mat[1][0] * mat[2][1]
-                - mat[1][1] * mat[2][0]
-            ) * inv_det,
-            (
-                  mat[0][1] * mat[2][0]
-                - mat[0][0] * mat[2][1]
-            ) * inv_det,
-            (
-                  mat[0][0] * mat[1][1]
-                - mat[0][1] * mat[1][0]
-            ) * inv_det
-        ],
-        [
-            (
-                mat[1][0] * mat[2][2] * mat[3][1]
-                + mat[1][1] * mat[2][0] * mat[3][2]
-                + mat[1][2] * mat[2][1] * mat[3][0]
-                - mat[1][0] * mat[2][1] * mat[3][2]
-                - mat[1][1] * mat[2][2] * mat[3][0]
-                - mat[1][2] * mat[2][0] * mat[3][1]
-            ) * inv_det,
-            (
-                mat[0][0] * mat[2][1] * mat[3][2]
-                + mat[0][1] * mat[2][2] * mat[3][0]
-                + mat[0][2] * mat[2][0] * mat[3][1]
-                - mat[0][0] * mat[2][2] * mat[3][1]
-                - mat[0][1] * mat[2][0] * mat[3][2]
-                - mat[0][2] * mat[2][1] * mat[3][0]
-            ) * inv_det,
-            (
-                mat[0][0] * mat[1][2] * mat[3][1]
-                + mat[0][1] * mat[1][0] * mat[3][2]
-                + mat[0][2] * mat[1][1] * mat[3][0]
-                - mat[0][0] * mat[1][1] * mat[3][2]
-                - mat[0][1] * mat[1][2] * mat[3][0]
-                - mat[0][2] * mat[1][0] * mat[3][1]
-            ) * inv_det
-        ]
+        [c00 * inv_det, (p01 - q01) * inv_det, (p02 - q02) * inv_det],
+        [c10 * inv_det, (p11 - q11) * inv_det, (p12 - q12) * inv_det],
+        [c20 * inv_det, (p21 - q21) * inv_det, (p22 - q22) * inv_det],
+        [t0, t1, t2]
     ]
 }
 
 /// Computes the inverse of a 4x4 matrix.
+#[inline]
 pub fn mat4_inv<T>(mat: Matrix4<T>) -> Matrix4<T>
     where T: Copy + traits::One + Add<T, Output = T> + Mul<T, Output = T>
         + Sub<T, Output = T> + Div<T, Output = T>
 {
-    let inv_det = mat4_inv_det(mat);
+    let s0 = mat[0][0] * mat[1][1] - mat[0][1] * mat[1][0];
+    let s1 = mat[0][0] * mat[1][2] - mat[0][2] * mat[1][0];
+    let s2 = mat[0][0] * mat[1][3] - mat[0][3] * mat[1][0];
+    let s3 = mat[0][1] * mat[1][2] - mat[0][2] * mat[1][1];
+    let s4 = mat[0][1] * mat[1][3] - mat[0][3] * mat[1][1];
+    let s5 = mat[0][2] * mat[1][3] - mat[0][3] * mat[1][2];
+
+    let c5 = mat[2][2] * mat[3][3] - mat[2][3] * mat[3][2];
+    let c4 = mat[2][1] * mat[3][3] - mat[2][3] * mat[3][1];
+    let c3 = mat[2][1] * mat[3][2] - mat[2][2] * mat[3][1];
+    let c2 = mat[2][0] * mat[3][3] - mat[2][3] * mat[3][0];
+    let c1 = mat[2][0] * mat[3][2] - mat[2][2] * mat[3][0];
+    let c0 = mat[2][0] * mat[3][1] - mat[2][1] * mat[3][0];
+
+    let inv_det = T::one() / (s0 * c5 - s1 * c4 + s2 * c3 + s3 * c2 - s4 * c1 + s5 * c0);
 
     [
-        [   (
-                mat[1][1] * mat[2][2] * mat[3][3]
-                + mat[1][2] * mat[2][3] * mat[3][1]
-                + mat[1][3] * mat[2][1] * mat[3][2]
-                - mat[1][1] * mat[2][3] * mat[3][2]
-                - mat[1][2] * mat[2][1] * mat[3][3]
-                - mat[1][3] * mat[2][2] * mat[3][1]
-            ) * inv_det,
-            (
-                mat[0][1] * mat[2][3] * mat[3][2]
-                + mat[0][2] * mat[2][1] * mat[3][3]
-                + mat[0][3] * mat[2][2] * mat[3][1]
-                - mat[0][1] * mat[2][2] * mat[3][3]
-                - mat[0][2] * mat[2][3] * mat[3][1]
-                - mat[0][3] * mat[2][1] * mat[3][2]
-            ) * inv_det,
-            (
-                mat[0][1] * mat[1][2] * mat[3][3]
-                + mat[0][2] * mat[1][3] * mat[3][1]
-                + mat[0][3] * mat[1][1] * mat[3][2]
-                - mat[0][1] * mat[1][3] * mat[3][2]
-                - mat[0][2] * mat[1][1] * mat[3][3]
-                - mat[0][3] * mat[1][2] * mat[3][1]
-            ) * inv_det,
-            (
-                mat[0][1] * mat[1][3] * mat[2][2]
-                + mat[0][2] * mat[1][1] * mat[2][3]
-                + mat[0][3] * mat[1][2] * mat[2][1]
-                - mat[0][1] * mat[1][2] * mat[2][3]
-                - mat[0][2] * mat[1][3] * mat[2][1]
-                - mat[0][3] * mat[1][1] * mat[2][2]
-            ) * inv_det
+        [
+            (mat[1][1] * c5 - mat[1][2] * c4 + mat[1][3] * c3) * inv_det,
+            (mat[0][2] * c4 - mat[0][1] * c5 - mat[0][3] * c3) * inv_det,
+            (mat[3][1] * s5 - mat[3][2] * s4 + mat[3][3] * s3) * inv_det,
+            (mat[2][2] * s4 - mat[2][1] * s5 - mat[2][3] * s3) * inv_det
         ],
         [
-            (
-                mat[1][0] * mat[2][3] * mat[3][2]
-                + mat[1][2] * mat[2][0] * mat[3][3]
-                + mat[1][3] * mat[2][2] * mat[3][0]
-                - mat[1][0] * mat[2][2] * mat[3][3]
-                - mat[1][2] * mat[2][3] * mat[3][0]
-                - mat[1][3] * mat[2][0] * mat[3][2]
-            ) * inv_det,
-            (
-                mat[0][0] * mat[2][2] * mat[3][3]
-                + mat[0][2] * mat[2][3] * mat[3][0]
-                + mat[0][3] * mat[2][0] * mat[3][2]
-                - mat[0][0] * mat[2][3] * mat[3][2]
-                - mat[0][2] * mat[2][0] * mat[3][3]
-                - mat[0][3] * mat[2][2] * mat[3][0]
-            ) * inv_det,
-            (
-                mat[0][0] * mat[1][3] * mat[3][2]
-                + mat[0][2] * mat[1][0] * mat[3][3]
-                + mat[0][3] * mat[1][2] * mat[3][0]
-                - mat[0][0] * mat[1][2] * mat[3][3]
-                - mat[0][2] * mat[1][3] * mat[3][0]
-                - mat[0][3] * mat[1][0] * mat[3][2]
-            ) * inv_det,
-            (
-                mat[0][0] * mat[1][2] * mat[2][3]
-                + mat[0][2] * mat[1][3] * mat[2][0]
-                + mat[0][3] * mat[1][0] * mat[2][2]
-                - mat[0][0] * mat[1][3] * mat[2][2]
-                - mat[0][2] * mat[1][0] * mat[2][3]
-                - mat[0][3] * mat[1][2] * mat[2][0]
-            ) * inv_det
+            (mat[1][2] * c2 - mat[1][0] * c5 - mat[1][3] * c1) * inv_det,
+            (mat[0][0] * c5 - mat[0][2] * c2 + mat[0][3] * c1) * inv_det,
+            (mat[3][2] * s2 - mat[3][0] * s5 - mat[3][3] * s1) * inv_det,
+            (mat[2][0] * s5 - mat[2][2] * s2 + mat[2][3] * s1) * inv_det
         ],
         [
-            (
-                mat[1][0] * mat[2][1] * mat[3][3]
-                + mat[1][1] * mat[2][3] * mat[3][0]
-                + mat[1][3] * mat[2][0] * mat[3][1]
-                - mat[1][0] * mat[2][3] * mat[3][1]
-                - mat[1][1] * mat[2][0] * mat[3][3]
-                - mat[1][3] * mat[2][1] * mat[3][0]
-            ) * inv_det,
-            (
-                mat[0][0] * mat[2][3] * mat[3][1]
-                + mat[0][1] * mat[2][0] * mat[3][3]
-                + mat[0][3] * mat[2][1] * mat[3][0]
-                - mat[0][0] * mat[2][1] * mat[3][3]
-                - mat[0][1] * mat[2][3] * mat[3][0]
-                - mat[0][3] * mat[2][0] * mat[3][1]
-            ) * inv_det,
-            (
-                mat[0][0] * mat[1][1] * mat[3][3]
-                + mat[0][1] * mat[1][3] * mat[3][0]
-                + mat[0][3] * mat[1][0] * mat[3][1]
-                - mat[0][0] * mat[1][3] * mat[3][1]
-                - mat[0][1] * mat[1][0] * mat[3][3]
-                - mat[0][3] * mat[1][1] * mat[3][0]
-            ) * inv_det,
-            (
-                mat[0][0] * mat[1][3] * mat[2][1]
-                + mat[0][1] * mat[1][0] * mat[2][3]
-                + mat[0][3] * mat[1][1] * mat[2][0]
-                - mat[0][0] * mat[1][1] * mat[2][3]
-                - mat[0][1] * mat[1][3] * mat[2][0]
-                - mat[0][3] * mat[1][0] * mat[2][1]
-            ) * inv_det
+            (mat[1][0] * c4 - mat[1][1] * c2 + mat[1][3] * c0) * inv_det,
+            (mat[0][1] * c2 - mat[0][0] * c4 - mat[0][3] * c0) * inv_det,
+            (mat[3][0] * s4 - mat[3][1] * s2 + mat[3][3] * s0) * inv_det,
+            (mat[2][1] * s2 - mat[2][0] * s4 - mat[2][3] * s0) * inv_det
         ],
         [
-            (
-                mat[1][0] * mat[2][2] * mat[3][1]
-                + mat[1][1] * mat[2][0] * mat[3][2]
-                + mat[1][2] * mat[2][1] * mat[3][0]
-                - mat[1][0] * mat[2][1] * mat[3][2]
-                - mat[1][1] * mat[2][2] * mat[3][0]
-                - mat[1][2] * mat[2][0] * mat[3][1]
-            ) * inv_det,
-            (
-                mat[0][0] * mat[2][1] * mat[3][2]
-                + mat[0][1] * mat[2][2] * mat[3][0]
-                + mat[0][2] * mat[2][0] * mat[3][1]
-                - mat[0][0] * mat[2][2] * mat[3][1]
-                - mat[0][1] * mat[2][0] * mat[3][2]
-                - mat[0][2] * mat[2][1] * mat[3][0]
-            ) * inv_det,
-            (
-                mat[0][0] * mat[1][2] * mat[3][1]
-                + mat[0][1] * mat[1][0] * mat[3][2]
-                + mat[0][2] * mat[1][1] * mat[3][0]
-                - mat[0][0] * mat[1][1] * mat[3][2]
-                - mat[0][1] * mat[1][2] * mat[3][0]
-                - mat[0][2] * mat[1][0] * mat[3][1]
-            ) * inv_det,
-            (
-                mat[0][0] * mat[1][1] * mat[2][2]
-                + mat[0][1] * mat[1][2] * mat[2][0]
-                + mat[0][2] * mat[1][0] * mat[2][1]
-                - mat[0][0] * mat[1][2] * mat[2][1]
-                - mat[0][1] * mat[1][0] * mat[2][2]
-                - mat[0][2] * mat[1][1] * mat[2][0]
-            ) * inv_det
+            (mat[1][1] * c1 - mat[1][0] * c3 - mat[1][2] * c0) * inv_det,
+            (mat[0][0] * c3 - mat[0][1] * c1 + mat[0][2] * c0) * inv_det,
+            (mat[3][1] * s1 - mat[3][0] * s3 - mat[3][2] * s0) * inv_det,
+            (mat[2][0] * s3 - mat[2][1] * s1 + mat[2][2] * s0) * inv_det
         ]
     ]
 }
@@ -2004,5 +1818,141 @@ mod tests {
         let a: Matrix3x4<f64> = mat3x4_id();
         let b = a;
         let _ = row_mat3x4_mul(a, b);
+    }
+
+    fn ref_mat3_det(mat: Matrix3<i64>) -> i64 {
+        mat[0][0] * mat[1][1] * mat[2][2]
+            + mat[0][1] * mat[1][2] * mat[2][0]
+            + mat[0][2] * mat[1][0] * mat[2][1]
+            - mat[0][0] * mat[1][2] * mat[2][1]
+            - mat[0][1] * mat[1][0] * mat[2][2]
+            - mat[0][2] * mat[1][1] * mat[2][0]
+    }
+
+    fn ref_mat4_det(mat: Matrix4<i64>) -> i64 {
+        mat[0][0] * mat[1][1] * mat[2][2] * mat[3][3]
+            + mat[0][0] * mat[1][2] * mat[2][3] * mat[3][1]
+            + mat[0][0] * mat[1][3] * mat[2][1] * mat[3][2]
+            + mat[0][1] * mat[1][0] * mat[2][3] * mat[3][2]
+            + mat[0][1] * mat[1][2] * mat[2][0] * mat[3][3]
+            + mat[0][1] * mat[1][3] * mat[2][2] * mat[3][0]
+            + mat[0][2] * mat[1][0] * mat[2][1] * mat[3][3]
+            + mat[0][2] * mat[1][1] * mat[2][3] * mat[3][0]
+            + mat[0][2] * mat[1][3] * mat[2][0] * mat[3][1]
+            + mat[0][3] * mat[1][0] * mat[2][2] * mat[3][1]
+            + mat[0][3] * mat[1][1] * mat[2][0] * mat[3][2]
+            + mat[0][3] * mat[1][2] * mat[2][1] * mat[3][0]
+            - mat[0][0] * mat[1][1] * mat[2][3] * mat[3][2]
+            - mat[0][0] * mat[1][2] * mat[2][1] * mat[3][3]
+            - mat[0][0] * mat[1][3] * mat[2][2] * mat[3][1]
+            - mat[0][1] * mat[1][0] * mat[2][2] * mat[3][3]
+            - mat[0][1] * mat[1][2] * mat[2][3] * mat[3][0]
+            - mat[0][1] * mat[1][3] * mat[2][0] * mat[3][2]
+            - mat[0][2] * mat[1][0] * mat[2][3] * mat[3][1]
+            - mat[0][2] * mat[1][1] * mat[2][0] * mat[3][3]
+            - mat[0][2] * mat[1][3] * mat[2][1] * mat[3][0]
+            - mat[0][3] * mat[1][0] * mat[2][1] * mat[3][2]
+            - mat[0][3] * mat[1][1] * mat[2][2] * mat[3][0]
+            - mat[0][3] * mat[1][2] * mat[2][0] * mat[3][1]
+    }
+
+    #[test]
+    fn test_det_exact_integer_parity() {
+        let mut s: u64 = 0x1234_5678_9abc_def0;
+        let mut next = || -> i64 {
+            s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            ((s >> 56) as i64) - 128
+        };
+        for _ in 0..256 {
+            let m3 = [
+                [next(), next(), next()],
+                [next(), next(), next()],
+                [next(), next(), next()],
+            ];
+            assert_eq!(mat3_det(m3), ref_mat3_det(m3));
+
+            let m34 = [
+                [m3[0][0], m3[0][1], m3[0][2], next()],
+                [m3[1][0], m3[1][1], m3[1][2], next()],
+                [m3[2][0], m3[2][1], m3[2][2], next()],
+            ];
+            assert_eq!(mat3x4_det(m34), ref_mat3_det(m3));
+            assert_eq!(mat4x3_det(mat3x4_transposed(m34)), ref_mat3_det(m3));
+
+            let m4 = [
+                [next(), next(), next(), next()],
+                [next(), next(), next(), next()],
+                [next(), next(), next(), next()],
+                [next(), next(), next(), next()],
+            ];
+            assert_eq!(mat4_det(m4), ref_mat4_det(m4));
+        }
+    }
+
+    #[test]
+    fn test_inv_roundtrip_f64() {
+        let mut s: u64 = 0xfedc_ba98_7654_3210;
+        let mut next = || -> f64 {
+            s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            let u = ((s >> 11) as f64) * (1.0 / ((1u64 << 53) as f64));
+            u * 2.0 - 1.0
+        };
+        for _ in 0..128 {
+            let mut m4 = [
+                [next(), next(), next(), next()],
+                [next(), next(), next(), next()],
+                [next(), next(), next(), next()],
+                [next(), next(), next(), next()],
+            ];
+            for i in 0..4 {
+                m4[i][i] += 3.0;
+            }
+            let inv4 = mat4_inv(m4);
+            let prod4 = row_mat4_mul(m4, inv4);
+            let id4: Matrix4<f64> = mat4_id();
+            for r in 0..4 {
+                for c in 0..4 {
+                    assert!((prod4[r][c] - id4[r][c]).abs() < 1e-12);
+                }
+            }
+
+            let m3 = [
+                [m4[0][0], m4[0][1], m4[0][2]],
+                [m4[1][0], m4[1][1], m4[1][2]],
+                [m4[2][0], m4[2][1], m4[2][2]],
+            ];
+            let inv3 = mat3_inv(m3);
+            let prod3 = row_mat3_mul(m3, inv3);
+            let id3: Matrix3<f64> = mat3_id();
+            for r in 0..3 {
+                for c in 0..3 {
+                    assert!((prod3[r][c] - id3[r][c]).abs() < 1e-12);
+                }
+            }
+
+            let m34 = [m4[0], m4[1], m4[2]];
+            let inv34 = mat3x4_inv(m34);
+            let prod34 = row_mat3x4_mul(m34, inv34);
+            let id34: Matrix3x4<f64> = mat3x4_id();
+            for r in 0..3 {
+                for c in 0..4 {
+                    assert!((prod34[r][c] - id34[r][c]).abs() < 1e-12);
+                }
+            }
+
+            let m43 = mat3x4_transposed(m34);
+            let inv43 = mat4x3_inv(m43);
+            let inv34_t = mat3x4_transposed(inv34);
+            for r in 0..4 {
+                for c in 0..3 {
+                    assert!((inv43[r][c] - inv34_t[r][c]).abs() < 1e-12);
+                }
+            }
+            let p = [next(), next(), next()];
+            let rt = col_mat4x3_transform_pos3(m43, col_mat4x3_transform_pos3(inv43, p));
+            for c in 0..3 {
+                assert!((rt[c] - p[c]).abs() < 1e-12);
+            }
+        }
     }
 }
